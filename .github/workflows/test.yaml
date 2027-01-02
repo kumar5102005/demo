@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+permissions: 
+  contents: write
+  pull-requests: write
+
 jobs:
   cd-job: # <-- A job ID is required directly under `jobs:`
     name: this is a cd job
@@ -19,12 +23,12 @@ jobs:
         run: |
            sed -i "s/tag: .*/tag: \"${IMAGE_TAG}\"/" values.yaml
 
-           # git config user.name "github-actions"
-           # git config user.email "github-actions@github.com"
+           git config user.name "github-actions"
+           git config user.email "github-actions@github.com"
         
-           # git add values.yaml
+           git add values.yaml
         
-           # git commit -m "Update image tag to ${IMAGE_TAG}"
+           git commit -m "Update image tag to ${IMAGE_TAG}"
         
            # git push origin main
 

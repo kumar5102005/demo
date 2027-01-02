@@ -30,7 +30,7 @@ jobs:
         
            git commit -m "Update image tag to ${IMAGE_TAG}"
         
-           # git push origin main
+           git push origin main
 
            cat values.yaml
   

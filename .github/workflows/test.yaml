@@ -1,0 +1,30 @@
+name: this is test pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  cd-job: # <-- A job ID is required directly under `jobs:`
+    name: this is a cd job
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v4
+
+      - name: Run a test command
+        run: |
+           sed -i "s/tag: .*/tag: \"${IMAGE_TAG}\"/" values.yaml
+
+           git config user.name "github-actions"
+           git config user.email "github-actions@github.com"
+        
+           git add values.yaml
+        
+           git commit -m "Update image tag to ${IMAGE_TAG}"
+        
+           git push origin main
+  

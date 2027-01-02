@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - values.yaml
 
 jobs:
   cd-job: # <-- A job ID is required directly under `jobs:`
